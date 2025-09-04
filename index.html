@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Merel Suidgeest | Viltkunst & Viltkracht</title>
+
+  <!-- ======================== FONTS ======================== -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- ======================== GLOBAL STYLES ======================== -->
+  <style>
+    :root {
+      /* website colour‑palette – zie afbeelding 31, 2e WeTransfer */
+      --sand: #f1cd84;
+      --sunset: #ee9226;
+      --earth: #9c2f11;
+      --forest: #2e402a;
+      --cream: #f9f7f4;
+      --shadow: rgba(0,0,0,.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", sans-serif;
+      line-height: 1.6;
+      color: var(--forest);
+      background: var(--cream);
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3 {
+      font-family: "Merriweather", serif;
+      line-height: 1.3;
+      color: var(--earth);
+    }
+
+    /* ---------- Layout ---------- */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--cream);
+      box-shadow: 0 1px 4px var(--shadow);
+    }
+    nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: .8rem 1rem; }
+    nav a { text-decoration: none; color: var(--forest); font-weight: 500; margin-left: 1rem; transition: color .2s }
+    nav a:hover { color: var(--sunset); }
+
+    .btn-primary {
+      background: var(--sunset);
+      color: white;
+      padding: .6rem 1rem;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--earth); }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; }
+
+    section { padding: 4rem 0; }
+
+    /* ---------- Hero ---------- */
+    #hero { display: grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap: 2rem; align-items: center; }
+    #hero img { width: 100%; border-radius: 12px; box-shadow: 0 4px 12px var(--shadow); }
+    #hero .intro h1 { font-size: clamp(2rem,5vw,3.5rem); margin-bottom: 1rem; }
+    #hero .intro p { margin-bottom: 1.5rem; }
+
+    /* ---------- Offerings ---------- */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 2rem; }
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px var(--shadow);
+      display: flex; flex-direction: column;
+      transition: transform .3s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px 12px 0 0; }
+    .card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; }
+    .card-body h3 { margin-bottom: .6rem; font-size: 1.25rem; }
+    .card-body p { flex: 1; }
+
+    /* ---------- Portfolio ---------- */
+    #portfolio .gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 1.6rem; }
+    .work-tile {
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .work-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .work-tile:hover img { transform: scale(1.06); }
+    .work-tile .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(46,64,42,.9), rgba(46,64,42,0));
+      color: white;
+      display: flex; align-items: flex-end; padding: 1rem;
+      opacity: 0; transition: opacity .4s;
+    }
+    .work-tile:hover .overlay { opacity: 1; }
+
+    /* ---------- Modal ---------- */
+    dialog {
+      width: 90%; max-width: 800px;
+      border: none; border-radius: 12px;
+      padding: 0; overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0,0,0,.35);
+    }
+    dialog::backdrop { background: rgba(0,0,0,.55); }
+    .modal-img { width: 100%; max-height: 60vh; object-fit: cover; }
+    .modal-content { padding: 1.5rem; }
+    .modal-content h2 { margin-bottom: .8rem; }
+    .close-btn { position: absolute; top: .6rem; right: .6rem; background: var(--earth); color: white; border: none; border-radius: 50%; width: 32px; height: 32px; font-weight: 700; }
+    .close-btn:hover { background: var(--sunset); cursor: pointer; }
+
+    /* ---------- Footer ---------- */
+    footer { text-align: center; padding: 3rem 1rem; color: var(--forest); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo" style="font-family: 'Merriweather', serif; color: var(--earth); font-size: 1.4rem;">Viltkracht</div>
+      <div class="links">
+        <a href="#hero">Home</a>
+        <a href="#aanbod">Aanbod</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="about.html">Over mij</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================== HERO ======================== -->
+    <section id="hero">
+      <div class="intro">
+        <h1>Welkom in het landschap van wol & ziel</h1>
+        <p>
+          Wol leggen om vilt te maken voelt voor mij als het vormgeven van een levend landschap. Elke vezel is een geheugen van de aarde — hobbelig of glad, felgekleurd of aards bruin — en samen vertellen ze verhalen van binnen naar buiten.
+        </p>
+        <button class="btn-primary" onclick="document.querySelector('#aanbod').scrollIntoView({behavior:'smooth'})">Ontdek mijn aanbod</button>
+      </div>
+      <img src="images/hero.png" alt="Viltkunstwerk in warme tinten" />
+    </section>
+
+    <!-- ======================== AANBOD ======================== -->
+    <section id="aanbod">
+      <h2 style="text-align:center; margin-bottom: 2rem;">Aanbod</h2>
+      <div class="cards">
+        <!-- card 1 -->
+        <article class="card">
+          <img src="images/aanbod/baarmoeder_workshop.png" alt="Workshop Vilt je eigen baarmoeder" />
+          <div class="card-body">
+            <h3>Dagworkshop "Vilt je eigen baarmoeder"</h3>
+            <p>
+              Een liefdevolle dag waarin je laagje voor laagje een zachte, krachtige baarmoeder vormt — gevolgd door het stevige rollen, gooien en wrijven dat haar levenslustig maakt.
+            </p>
+            <button class="btn-primary" onclick="window.open('mailto:info@merelsuidgeest.nl?subject=Aanmelding Workshop Baarmoeder')">Reserveer je plek</button>
+          </div>
+        </article>
+        <!-- card 2 -->
+        <article class="card">
+          <img src="images/aanbod/samen_baarmoeder.png" alt="Samen vilten aan een grote baarmoeder" />
+          <div class="card-body">
+            <h3>Samen vilten aan één grote baarmoeder</h3>
+            <p>
+              Een ritueel van verbinding: we weven verlangens, vrouwenkracht en lach in één monumentaal viltobject dat als collectieve baarmoeder overal warmte uitstraalt.
+            </p>
+            <button class="btn-primary" onclick="window.open('mailto:info@merelsuidgeest.nl?subject=Informatie grote baarmoeder')">Meer info</button>
+          </div>
+        </article>
+        <!-- card 3 -->
+        <article class="card">
+          <img src="images/aanbod/viltkracht.png" alt="Viltkracht traject" />
+          <div class="card-body">
+            <h3>Individueel Viltkracht‑traject</h3>
+            <p>
+              Waar viltkunst en zielekracht samenkomen. Via vraag, verlangen of thema dalen we af in de wol en komen boven met een tastbare her‑innering en verankerde inzichten.
+            </p>
+            <button class="btn-primary" onclick="window.open('mailto:info@merelsuidgeest.nl?subject=Viltkracht traject')">Plan een kennismaking</button>
+          </div>
+        </article>
+        <!-- card 4 -->
+        <article class="card">
+          <img src="images/aanbod/verbeeld_verlangen.png" alt="Jouw verlangen verbeeld in vilt" />
+          <div class="card-body">
+            <h3>Jouw verlangen verbeeld in vilt</h3>
+            <p>
+              Geef je herinnering, overgang of droom uit handen en ontvang een uniek kunstwerk vol structuur, kleur en symboliek die precies resoneert met jouw verhaal.
+            </p>
+            <button class="btn-primary" onclick="window.open('mailto:info@merelsuidgeest.nl?subject=Opdracht viltkunst')">Vraag een offerte</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================== PORTFOLIO ======================== -->
+    <section id="portfolio">
+      <h2 style="text-align:center; margin-bottom: 2rem;">Portfolio</h2>
+      <p style="text-align:center; max-width:700px; margin: 0 auto 3rem;">Klik op een werk om het verhaal erachter te lezen. Elk stuk is meer dan wol; het is een momentopname van een innerlijk landschap, een herinnering tastbaar gemaakt.</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- ======================== CONTACT ======================== -->
+    <section id="contact" style="text-align:center;">
+      <h2>Contact</h2>
+      <p>Heb je vragen of wil je samenwerken? Mail naar <a href="mailto:info@merelsuidgeest.nl">info@merelsuidgeest.nl</a> of bel 06‑12345678.</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Merel Suidgeest – Ontwerp & ontwikkeling: in samenwerking met Patrick Falk.
+  </footer>
+
+  <!-- ======================== MODAL ======================== -->
+  <dialog id="workModal">
+    <button class="close-btn" onclick="document.getElementById('workModal').close()">&#10005;</button>
+    <img class="modal-img" id="modalImg" src="" alt="Detail" />
+    <div class="modal-content">
+      <h2 id="modalTitle"></h2>
+      <p id="modalStory"></p>
+    </div>
+  </dialog>
+
+    <!-- ======================== SCRIPTS ======================== -->
+  <script>
+    /* ============== 0) BASIS: gebruik jouw bestaande CSS, geen injectie ============== */
+
+    /* ============== 1) PAD-RESOLVER: spaties, (2), - kopie, .jpg/.jpeg ============== */
+    const CANDIDATE_DIRS = [
+      '', // zelfde map als de HTML
+      'images/',
+      'images/1e_wetransfer_map/',
+      'images/2e_wetransfer_map/',
+      'images/3e_wetransfer_map/',
+    ];
+
+    function filenameVariants(raw) {
+      const unique = new Set();
+      const trimmed = (raw || '').trim();
+      const lastDot = trimmed.lastIndexOf('.');
+      const base = lastDot > 0 ? trimmed.slice(0, lastDot) : trimmed;
+      const origExt = lastDot > 0 ? trimmed.slice(lastDot) : '';
+
+      // normalisaties
+      const collapseSpaces = s => s.replace(/\s+/g, ' ').trim();
+      const hyphenTight    = s => s.replace(/\s*-\s*/g, '-');                 // " - kopie " -> "-kopie"
+      const dotTight       = s => s.replace(/\s+\./g, '.');                    // "kopie .jpg" -> "kopie.jpg"
+      const parenTight     = s => s.replace(/\s*\(\s*(\d+)\s*\)/g, '($1)');    // "( 2 )" -> "(2)"
+      const parenLoose     = s => s.replace(/\((\d+)\)/g, ' ($1)');            // "(2)" -> " (2)"
+      const parenDash      = s => s.replace(/\((\d+)\)/g, '-$1');              // "(2)" -> "-2"
+      const kopieHyph      = s => s.replace(/\s*-\s*kopie\s*/i, '-kopie');     // " - kopie " -> "-kopie"
+      const kopieSpace     = s => s.replace(/-kopie/i, ' kopie');              // "-kopie" -> " kopie"
+
+      const baseVariants = new Set([
+        base,
+        collapseSpaces(base),
+        parenTight(base),
+        parenLoose(base),
+        parenDash(base),
+        hyphenTight(base),
+        kopieHyph(base),
+        kopieSpace(base),
+      ]);
+
+      const extLower = (origExt || '').toLowerCase();
+      const exts = new Set([extLower || '.jpg']);
+      if (extLower === '.jpg')  { exts.add('.jpeg'); exts.add('.JPG'); exts.add('.JPEG'); }
+      if (extLower === '.jpeg') { exts.add('.jpg');  exts.add('.JPG'); exts.add('.JPEG'); }
+
+      for (const b of baseVariants) {
+        for (const e of exts) unique.add(dotTight(`${b}${e}`));
+      }
+      unique.add(trimmed);
+      return Array.from(unique);
+    }
+
+    function buildUrlCandidates(file) {
+      const urls = [];
+      for (const dir of CANDIDATE_DIRS) {
+        for (const name of filenameVariants(file)) {
+          urls.push(dir + encodeURIComponent(name));
+        }
+      }
+      return urls;
+    }
+
+    function resolveImageUrl(file) {
+      return new Promise((resolve, reject) => {
+        const urls = buildUrlCandidates(file);
+        let i = 0;
+        const tryNext = () => {
+          if (i >= urls.length) return reject(new Error('Geen match: ' + file));
+          const testImg = new Image();
+          testImg.onload = () => resolve(urls[i]);
+          testImg.onerror = () => { i++; tryNext(); };
+          testImg.src = urls[i];
+        };
+        tryNext();
+      });
+    }
+
+    async function resolveHeadUrl(file) {
+      const urls = buildUrlCandidates(file);
+      for (const url of urls) {
+        try {
+          const res = await fetch(url, { method: 'HEAD' });
+          if (res.ok) return url;
+        } catch (_e) {}
+      }
+      // laatste redmiddel (bij HEAD-blokkade): open de eerste kandidaat
+      return urls[0];
+    }
+
+    /* ============== 2) DATA: thema’s + verhalen (kleurpalet verwijderd) ============== */
+    const clusters = [
+      {
+        title: 'Afstuderen & Wedstrijden',
+        blurb: 'Waar techniek en ziel elkaar ontmoeten: onderzoeken, uitproberen, durven. De grens opzoeken en er zachtjes overheen.',
+        items: [
+          { title: 'afstudeerwerkstuk Dutch Felt Academy', file: '_D1A7438.jpg', story: 'Afsluiting van een lang onderzoek: lagen wol die als aardlagen verhalen bewaren — stevig, warm, doorleefd.' },
+          { title: 'detail', file: '_D1A7451.jpg', story: 'Een zoom vol reliëf: licht vangt in de vezels en tekent een landschap op miniatuurformaat.' },
+          { title: 'detail', file: '_D1A7459.jpg', story: 'Textuur die bijna gaat bewegen; je hand wil eroverheen om de lijn te volgen.' },
+          { title: 'detail van nr 6', file: '20190927_101536.jpg', story: 'Het hart van het werk: een rode draad die rust en onrust tegelijk in zich draagt.' },
+          { title: 'werkstuk voor wedstrijd', file: '20190927_101544 (2).jpg', story: 'Een statement in vilt: onderhuids ritme dat zichtbaar wil worden — kwetsbaar én onvermurwbaar.' },
+        ]
+      },
+      {
+        title: 'Boekjes & Omslagen',
+        blurb: 'Kleine dragers van grote woorden. Omslagen die fluisteren: hier mag je schrijven, bewaren, beginnen.',
+        items: [
+          { title: 'twee boekjes (donkerblauw en ecru)', file: '20190716_171139.jpg', story: 'Nacht en dageraad ontmoeten elkaar tussen de pagina’s; elk blad is een ademteug.' },
+          { title: 'twee boekjes (geel en donkerblauw)', file: '20191121_133609-1.jpg', story: 'Zon en sterren in zakformaat; om plannen te laten rijpen.' },
+          { title: 'twee boekjes (donkergroen en roze/lichtgroen)', file: '20191121_133635-1.jpg', story: 'Bosgrond met bloesem: voorzichtig hoopvol en stevig tegelijk.' },
+          { title: 'twee boekjes (lichtblauw en rood/oranje)', file: '20191121_133714-1.jpg', story: 'Water en vuur in balans; elk woord vindt zijn temperatuur.' },
+          { title: 'vier boekjes (oranje/paars, wit/paars, bruin, geel/roze)', file: '20221114_134043-COLLAGE.jpg', story: 'Een windroos van kleuren — vier richtingen om je eigen kompas te volgen.' },
+          { title: 'boekomslag in de maak', file: '20241123_100741.jpg', story: 'Werk in wording: wol wacht geduldig op het verhaal dat erin nestelt.' },
+          { title: 'collectie boekjes met vilten omslag', file: 'IMG-20220707-WA0009.jpeg', story: 'Een reisgezelschap van acht; elk boekje draagt een symbool en een seizoen.' },
+        ]
+      },
+      {
+        title: 'Zitten & Dragen',
+        blurb: 'Voor wie wil landen: kussens, wanten en kleden die het lichaam herinneren aan rust en warmte.',
+        items: [
+          { title: 'twee meditatiekussens met levensboom', file: '20221114_133901-COLLAGE.jpg', story: 'Onder je zitvlak groeit een boom; elke ademhaling wortelt dieper de dag in.' },
+          { title: 'meditatiekussen', file: '20160929_093441 - kopie .jpg', story: 'Een ronde plek om terug te keren; stilte krijgt hier een zachte rand.' },
+          { title: 'meditatiekussen, samen met klant gemaakt', file: '20161024_095453.jpg', story: 'Co-creatie: levensverhalen meegevilt tussen lok en vezel.' },
+          { title: 'klant op samengemaakt kleed', file: '20181009_143327.jpg', story: 'Thuis op je eigen werk: liggen, kijken, glimlachen.' },
+          { title: 'wanten, vilten hand met zelfgesponnen en gebreide boord', file: 'IMG_20210823_111556.jpg', story: 'Grenzen als omhelzing: warm, zacht en stevig vast.' },
+        ]
+      },
+      {
+        title: 'Lichtdragers',
+        blurb: 'Wanneer vilt licht ontmoet, gaat het gloeien. Schaduwpatronen vertellen nieuwe verhalen op de muur.',
+        items: [
+          { title: 'sfeerlichten', file: '20241122_143034.jpg', story: 'Dunne vellen die sterretjes doorlaten — winterlicht in een glazen jas.' },
+          { title: 'sfeerlicht', file: '20241126_164725.jpg', story: 'Een melkweg van gaatjes; zodra de vlam brandt, begint het universum te draaien.' },
+          { title: 'lamp gemaakt met vilt dat met mij samen is gemaakt, licht aan', file: 'IMG-20210730-WA0006.jpg', story: 'Een lichtnest dat de kamer laat zuchten van rust.' },
+          { title: 'lamp gemaakt met vilt dat met mij samen is gemaakt, licht uit', file: 'IMG-20210730-WA0006.jpg', story: 'Zelf zonder lampje blijft het vilt zachtjes nazinderen.' },
+          { title: 'staande lamp', file: '20160805_133732.jpg', story: 'Zonsopkomst in wol: elke avond opnieuw.' },
+        ]
+      },
+      {
+        title: 'Rituelen & Seizoenen',
+        blurb: 'Vieringen in wol: wachten, verwonderen, herinneren — je eigen ritme door het jaar heen.',
+        items: [
+          { title: 'antroposofisch pinkster-bruidspaar', file: '20240510_154718.jpg', story: 'Luchtig en licht: bloesem blaast geluk de wereld in.' },
+          { title: 'Jozef, Maria en kindje Jezus', file: '20241112_120708.jpg', story: 'Sobere woltinten laten het verhaal zelf spreken.' },
+          { title: 'adventsspiraal', file: '20241119_165003.jpg', story: 'Vierentwintig stapjes naar binnen; elke dag een vonk dichterbij.' },
+          { title: 'overzicht deel koopwaar adventsmarkt vrijeschool', file: '20241122_142952.jpg', story: 'Een kraam vol lichtdragers en kleine gebaren van warmte.' },
+          { title: 'adventsspiraal', file: '20241122_144410.jpg', story: 'Gouden steentjes wijzen de weg — geduld krijgt glans.' },
+          { title: 'adventsspiraal', file: '20241122_144518~2.jpg', story: 'Een pocketversie voor onderweg: licht past in je jaszak.' },
+          { title: 'mini kerstgroepje in blikje', file: '20241127_202834.jpg', story: 'Een stal ter grootte van een herinnering — precies genoeg.' },
+          { title: 'luciferdoosje omgeknutseld naar konijnenbedje', file: '20250123_164555.jpg', story: 'Troost op luciferformaat; verbeelding kruipt onder het dekentje.' },
+        ]
+      },
+      {
+        title: 'Opdracht & Reparatie',
+        blurb: 'Wat gedragen is, verdient een tweede adem. Op maat gemaakt — of liefdevol hersteld.',
+        items: [
+          { title: 'kussen in opdracht in herfstkleuren', file: '20161013_195045.jpg', story: 'Bladgoud en mosgroen als nest voor lange avonden.' },
+          { title: 'kussen in opdracht in herfstkleuren', file: '20161014_095827.jpg', story: 'Herfst die blijft liggen, zelfs als het stormt.' },
+          { title: 'kussen met kindertekening, samen met zoon gemaakt', file: '20161031_130137.jpg', story: 'Lijnen van een kind — zacht vastgelegd voor altijd.' },
+          { title: 'stoelbekleding, samengemaakt met klant', file: 'IMG_20201215_143508-COLLAGE.jpg', story: 'Een stoel die fluisterzacht schuift en verhalen opvangt.' },
+          { title: 'stoelbekleding detail', file: 'IMG_20210223_150135.jpg', story: 'Zoom en steek zichtbaar — vakmanschap mag gezien worden.' },
+          { title: 'kunstzinnige reparatie van vilten sloffen van Glerups, zijkant rechts', file: 'IMG_20220307_151456.jpg', story: 'Slijtage omgetoverd tot bladnerf; lopen wordt landschap.' },
+          { title: 'kunstzinnige reparatie van vilten sloffen van Glerups, zijkant links', file: 'IMG_20220307_151534.jpg', story: 'Waar een gat zat, bloeit nu een bloem.' },
+          { title: 'kunstzinnige reparatie van vilten sloffen van Glerups, vooraanzicht', file: 'IMG_20220307_151821.jpg', story: 'Goudkleurig draad als kintsugi voor voeten.' },
+        ]
+      },
+      {
+        title: 'Natuurvormen & Beweging',
+        blurb: 'Vormen die je in de natuur aantreft — gevangen in wol en toch altijd in beweging.',
+        items: [
+          { title: 'vilten schelp, eens zien of ik dat ook kan…', file: 'IMG_20220630_080223.jpg', story: 'Zeezacht en stevig tegelijk; stilte tegen je oor.' },
+          { title: 'libelle', file: '20250806_145722.jpg', story: 'Transparante vleugels vangen het licht — zomer op komst.' },
+          { title: 'libelle', file: '20250806_145728.jpg', story: 'Een tweede aanblik toont het kleurverloop: rust in beweging.' },
+          { title: 'wandkleed', file: 'IMG_20220313_163507.jpg', story: 'Een horizon om bij te landen; wol als verre lijn.' },
+        ]
+      },
+      {
+        title: 'Poppen & Verhalen',
+        blurb: 'Karakters met zachte randen: om mee te spelen, te luisteren en te bewaren.',
+        items: [
+          { title: 'drie poppen Russische sfeer, in opdracht van een verhalenverteller', file: 'IMG_20200524_171139.jpg', story: 'Kleuren als iconen; drie stemmen voor één verhaal.' },
+          { title: 'drie poppen voor de buurmeisjes van mijn ouders, in opdracht', file: 'IMG_20201009_083912.jpg', story: 'Elk popje draagt een lievelingskleur en een glimlach.' },
+          { title: 'drie buideltjes', file: 'IMG_20221114_111912~2.jpg', story: 'Kleine wensbewakers; dicht bij het hart gedragen.' },
+          { title: 'antroposofische moeder aarde pop', file: '20190121_145946.jpg', story: 'De seizoenen verborgen in een zachte buik.' },
+          { title: 'gehaakte woezel met vilten libelles', file: 'IMG-20250614-WA0003.jpeg', story: 'Een vriendje met droomvleugels — fantasie in vlucht.' },
+        ]
+      },
+      {
+        title: 'Baarmoeder & Lichaamswerk',
+        blurb: 'Van oorsprong en draagkracht: baarmoeders als zachte monumenten.',
+        items: [
+          { title: 'baarmoeder', file: '3G8A3736.JPG', story: 'Oerwarmte in wol — een eerste thuis.' },
+          { title: 'baarmoeder', file: '3G8A3738.JPG', story: 'Diep en donker, met een glimp van licht aan de rand.' },
+          { title: 'baarmoeder', file: '3G8A3740.JPG', story: 'Een vorm die herinnert: jij mag ruimte innemen.' },
+          { title: 'baarmoeder', file: '3G8A3743.JPG', story: 'Laag over laag — draagkracht die groeit.' },
+          { title: 'baarmoeder', file: '3G8A3744.JPG', story: 'Bescherming en doorlaatbaarheid, precies in balans.' },
+          { title: 'baarmoeder', file: '3G8A3745.JPG', story: 'Een ritme van rondingen; ademen in vorm.' },
+          { title: 'baarmoeder (hedendaags)', file: 'IMG_20240115_113029.jpg', story: 'Zachtheid met een standvastig hart — nu en hier.' },
+          { title: 'Flyer: The Womb Journey (PDF)', file: 'The Womb Journey.pdf', story: 'Een uitnodiging in woorden en beeld: reis mee door wol, lichaam en herinnering.' },
+        ]
+      }
+    ];
+
+    /* ============== 3) RENDER: één wrapper, per thema eigen grid ============== */
+    const galleryRoot = document.getElementById('gallery');
+    // voorkom dat de wrapper zelf al grid is (dat gaf layout-conflicten):
+    galleryRoot.classList.remove('gallery');
+    galleryRoot.innerHTML = '';
+
+    function makeEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text) el.textContent = text;
+      return el;
+    }
+
+    function makePdfTile(item) {
+      const tile = document.createElement('div');
+      tile.className = 'work-tile';
+      tile.style.aspectRatio = '4 / 3';
+      tile.setAttribute('role', 'link');
+      tile.setAttribute('aria-label', `${item.title} (PDF)`);
+      tile.innerHTML = `
+        <div style="position:absolute;top:.6rem;left:.6rem;background: var(--earth);color:#fff;font-weight:700;border-radius:6px;padding:.2rem .45rem;font-size:.8rem;z-index:2;">PDF</div>
+        <div class="pdf-placeholder" style="width:100%;height:100%;display:grid;place-items:center;background:#fff5e9;">
+          <svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <text x="6" y="19" font-size="7" font-family="Inter, Arial" fill="currentColor">PDF</text>
+          </svg>
+        </div>
+        <div class="overlay"><h3>${item.title}</h3></div>
+      `;
+      tile.addEventListener('click', async () => {
+        const url = await resolveHeadUrl(item.file);
+        window.open(url, '_blank');
+      });
+      return tile;
+    }
+
+    function makeImageTile(item, url) {
+      const tile = document.createElement('div');
+      tile.className = 'work-tile';
+      tile.style.aspectRatio = '4 / 3'; // uniforme tegels, geen witgaten
+      tile.innerHTML = `<img src="${url}" alt="${item.title}" loading="lazy"><div class="overlay"><h3>${item.title}</h3></div>`;
+      tile.addEventListener('click', () => openModalWith(url, item));
+      return tile;
+    }
+
+    async function renderCluster(cluster) {
+      const section = makeEl('section', null, null);
+      const h3 = makeEl('h3', null, cluster.title);
+      const p  = makeEl('p',  null, cluster.blurb);
+      const grid = makeEl('div', 'gallery', null); // gebruikt jouw bestaande grid-CSS
+
+      section.appendChild(h3);
+      section.appendChild(p);
+      section.appendChild(grid);
+      galleryRoot.appendChild(section);
+
+      for (const item of cluster.items) {
+        const isPdf = /\.pdf$/i.test(item.file);
+        if (isPdf) {
+          grid.appendChild(makePdfTile(item));
+        } else {
+          try {
+            const url = await resolveImageUrl(item.file);
+            grid.appendChild(makeImageTile(item, url));
+          } catch {
+            const fallback = document.createElement('div');
+            fallback.className = 'work-tile';
+            fallback.style.aspectRatio = '4 / 3';
+            fallback.innerHTML = `
+              <div style="width:100%;height:100%;display:grid;place-items:center;background:#fff5e9;">
+                <div style="text-align:center;padding:1rem;">
+                  <div style="font-weight:700;">Bestand niet gevonden</div>
+                  <div style="font-size:.9rem;opacity:.8;">${item.file}</div>
+                </div>
+              </div>
+              <div class="overlay"><h3>${item.title}</h3></div>
+            `;
+            grid.appendChild(fallback);
+          }
+        }
+      }
+    }
+
+    (async function() {
+      for (const c of clusters) await renderCluster(c);
+    })();
+
+    /* ============== 4) MODAL (ongewijzigd) ============== */
+    const modal = document.getElementById('workModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalStory = document.getElementById('modalStory');
+
+    function openModalWith(src, item) {
+      modalImg.src = src;
+      modalImg.alt = item.title;
+      modalTitle.textContent = item.title;
+      modalStory.textContent = item.story || '';
+      modal.showModal();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.open) modal.close();
+    });
+  </script>
+
+
+
+
+</body>
+</html>

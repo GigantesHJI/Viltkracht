@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Over Merel | Viltkracht</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <style>
+    :root{
+      --sand:#f1cd84; --sunset:#ee9226; --earth:#9c2f11; --forest:#2e402a; --cream:#f9f7f4; --shadow:rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,sans-serif;line-height:1.7;color:var(--forest);background:var(--cream);-webkit-font-smoothing:antialiased}
+    h1,h2,h3{font-family:Merriweather,serif;color:var(--earth);line-height:1.25}
+    h1{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:.5rem}
+    h2{font-size:clamp(1.4rem,2.2vw,1.8rem);margin-bottom:1rem;margin-top:.5rem}
+    p{margin:0 0 1rem 0}
+    em{font-style:italic}
+    strong{font-weight:700}
+
+    /* Header / nav */
+    header{position:sticky;top:0;z-index:50;background:var(--cream);box-shadow:0 1px 6px var(--shadow)}
+    nav{max-width:1200px;margin:0 auto;padding:.8rem 1rem;display:flex;justify-content:space-between;align-items:center}
+    .logo{font-family:Merriweather,serif;font-weight:700;color:var(--earth);letter-spacing:.3px}
+    .links a{margin-left:1rem;text-decoration:none;color:var(--forest);font-weight:600}
+    .links a:hover{color:var(--sunset)}
+
+    main{max-width:1200px;margin:0 auto;padding:2rem 1rem}
+    section{padding:2.5rem 0;border-bottom:1px solid rgba(0,0,0,.04)}
+    .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;align-items:center}
+    .hero img{width:100%;height:auto;border-radius:14px;box-shadow:0 6px 16px var(--shadow);object-fit:cover}
+    .eyebrow{display:inline-block;background:var(--sand);color:#4b3a14;font-weight:700;letter-spacing:.06em;padding:.25rem .5rem;border-radius:999px;margin-bottom:.75rem;font-size:.8rem}
+
+    .lead{font-size:1.05rem}
+    .blockquote{border-left:4px solid var(--sunset);padding:0.25rem 0 0.25rem 1rem;margin:1rem 0 1.25rem 0;font-style:italic;color:#2a3926}
+    .blockquote cite{display:block;font-style:normal;color:#576258;margin-top:.35rem;font-size:.95rem}
+
+    .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+    ul{padding-left:1.1rem}
+    li{margin:.4rem 0}
+
+    .note{background:#fff;border:1px dashed rgba(46,64,42,.3);padding:1rem;border-radius:12px}
+    .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+    .chip{background:rgba(238,146,38,.12);color:#6a3b14;border:1px solid rgba(238,146,38,.35);padding:.3rem .6rem;border-radius:999px;font-size:.9rem}
+
+    .cta{display:inline-block;margin-top:.5rem;background:var(--sunset);color:#fff;text-decoration:none;padding:.65rem 1rem;border-radius:8px;font-weight:700}
+    .cta:hover{background:var(--earth)}
+
+    footer{padding:3rem 1rem;text-align:center;color:#36513a}
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Viltkracht</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="index.html#aanbod">Aanbod</a>
+        <a href="index.html#portfolio">Portfolio</a>
+        <a href="about.html">Over mij</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <img src="images/3e_wetransfer_map/IMG-20250519-WA0042.jpg" alt="Portret van Merel Suidgeest in het atelier" />
+      <div>
+        <span class="eyebrow">Over mij</span>
+        <h1>Merel Suidgeest</h1>
+        <p class="lead">
+          Vilten is voor mij meer dan een techniek. Het is een middel om uitdrukking te geven aan wat er vanbinnen leeft.
+          Het is een soort taal waarmee gevoelens een kleur en textuur krijgen. Het proces van vervilten maakt dat je
+          kunt voelen wat er gebeurt, met je project én binnenin jezelf. Ik geloof ook dat vilten een proces is dat
+          helend kan werken. Door het denken even los te laten en het lijf aan het werk te zetten, door met je handen
+          een werkstuk vorm te geven, kun je ontspannen en ruimte geven aan dat wat aandacht vraagt. Niet door te denken,
+          maar door te voelen.
+        </p>
+        <a class="cta" href="index.html#aanbod">Bekijk mijn workshops</a>
+      </div>
+    </section>
+
+    <!-- CITAAT -->
+    <section>
+      <div class="blockquote">
+        &ldquo;Als ik vilt, ben ik in mijn element. Wat me blijft boeien aan het vilten, is de veelheid aan mogelijkheden.
+        Met zoveel vormen, kleuren, soorten wol, andere vezels en verschillende combinaties is er steeds opnieuw
+        weer iets anders te maken. Als ik praat over vilt en haar mogelijkheden, ga ik stralen. Dan gaat er vanbinnen
+        een vuurtje branden.&rdquo;
+        <cite>— Merel Suidgeest</cite>
+      </div>
+      <p>
+        Dat was de tekst waarmee ik me aanmeldde bij de Dutch Felt Academy in 2014. Sindsdien zijn mijn mogelijkheden
+        enorm gegroeid en is het vuurtje nog wat meer aangewakkerd. Mijn afstudeerwerkstuk, <em>Idealen</em>, is al
+        spelend ontstaan en heeft ook een speels karakter. Het is echter geen speelgoed, het heeft ook een serieuze
+        kant. En dat is een mooie weerspiegeling van mijn werk en leven waarin beide kanten een plek hebben.
+      </p>
+    </section>
+
+    <!-- SAMEN WERKEN -->
+    <section>
+      <h2>In afstemming met jou</h2>
+      <div class="two-col">
+        <div>
+          <p>
+            Ik werk het liefste in afstemming met de ander. Dat kan <strong>met</strong> of <strong>voor</strong> de ander zijn.
+            In de workshop <em>Vilt je eigen baarmoeder</em> bijvoorbeeld staat het voelen centraal; het viltproces spiegelt het
+            innerlijk proces van degene die aan mijn werktafel staat. Ik begeleid het vilten zodanig dat er geen enkele
+            voorkennis van vilten nodig is en alle aandacht kan gaan naar het persoonlijke verhaal dat wordt doorleeft.
+          </p>
+          <p>
+            Waar deze workshop gericht is op vrouwen en hun relatie tot hun baarmoeder, kunnen er ook andere vragen zijn die
+            erom vragen in vilt te worden uitgewerkt. Begeleid door mijn intuïtieve vragen kan er een beeld ontstaan dat
+            helderheid geeft over een situatie.
+          </p>
+        </div>
+        <div>
+          <p>
+            Veel praktischer is de <strong>techniekcursus</strong> die ik geef. In een serie van vier avonden leer ik je enkele
+            technieken die je zelf kunt gebruiken in de vormgeving van je eigen werkstukken.
+          </p>
+          <p>
+            Voor de ander maken kan vanalles zijn: van meditatiekussen tot schaal, van bijzondere pop tot laptophoes. Soms
+            maak ik dingen zelf die ik verkoop op een enkele markt. Liever maak ik in overleg met jou. En bij voorkeur ook
+            afgestemd op jou, wat voor mij een laagje dieper gaat dan een overleg. <em>Uit het hoofd, in het lijf.</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEITJES / PERSOONLIJK -->
+    <section>
+      <h2>Wat je echt over mij moet weten</h2>
+      <ul>
+        <li>Ik heb een hekel aan haasten. Alles heeft zijn tijd, ook een viltwerkstuk. Dus soms duurt het langer, andere keren gaat het sneller.</li>
+        <li>Ik ben een beetje een pietje precies. Alleen als je ervoor kiest om wat losser te werken, vind ik dat oké. Anders gaan we nog even verder om je vilt strakker te krijgen.</li>
+        <li>Wat mij betreft, kan alles. Ook als dat op het eerste gezicht niet zo is, blijf ik zoeken naar mogelijkheden.</li>
+        <li>Soms stel ik zomaar die ene vraag die jou in beweging zet of je een nieuw perspectief geeft.</li>
+      </ul>
+    </section>
+
+    <!-- VRIJE RUIMTE / SCHESTS -->
+     <section id="schets" aria-labelledby="schets-title">
+  <h2 id="schets-title" class="visually-hidden">Vrije ruimte — schets</h2>
+  <style>
+    /* kleine helper voor screenreaders */
+    #schets .visually-hidden{position:absolute!important;clip:rect(1px,1px,1px,1px);padding:0;border:0;height:1px;width:1px;overflow:hidden;white-space:nowrap}
+    /* handgetekende look & feel */
+    #schets .wrap{max-width:1200px;margin:0 auto}
+    #schets svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 16px var(--shadow))}
+    #schets .sketch-stroke{fill:none;stroke:var(--forest);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+    #schets .sketch-accent{fill:none;stroke:var(--sunset);stroke-width:4;stroke-linecap:round}
+    #schets .hand{font-family:"Caveat", serif; fill:var(--forest); font-size:24px}
+    #schets .hand small{font-size:20px}
+    #schets .center-title{font-family:"Caveat", serif; font-weight:700; fill:var(--sunset); font-size:44px; letter-spacing:.5px}
+    @media (max-width:720px){
+      #schets .hand{font-size:20px}
+      #schets .center-title{font-size:36px}
+    }
+  </style>
+
+  <div class="wrap">
+    <svg viewBox="0 0 1200 720" role="img" aria-labelledby="schets-svg-title schets-svg-desc">
+      <title id="schets-svg-title">ViltKracht — vrije ruimte schets</title>
+      <desc id="schets-svg-desc">Vier organische wolkvormen met handgeschreven notities rond het woord ViltKracht.</desc>
+
+      <!-- bovenlinks wolk -->
+      <path class="sketch-stroke"
+        d="M95,120
+           C80,75 170,45 250,60
+           C360,40 510,80 520,170
+           C535,260 470,320 415,345
+           C340,380 270,385 210,360
+           C130,325 85,260 95,200
+           C92,172 92,145 95,120 z"/>
+
+      <!-- bovenrechts wolk -->
+      <path class="sketch-stroke"
+        d="M660,70
+           C750,20 1000,20 1100,70
+           C1170,120 1170,260 1105,320
+           C1035,385 845,380 760,340
+           C680,305 640,250 645,185
+           C648,140 630,100 660,70 z"/>
+
+      <!-- onderlinks wolk (aangepast, breder en dieper) -->
+      <path class="sketch-stroke"
+        d="M80,455
+          C90,400 180,370 280,390
+          C370,400 470,440 520,490
+          C560,530 565,600 520,650
+          C470,700 350,720 240,700
+          C160,685 95,635 85,575
+          C78,540 75,495 80,455 z"/>
+
+      <!-- onderrechts wolk -->
+      <path class="sketch-stroke"
+        d="M665,455
+           C725,410 845,400 945,410
+           C1040,420 1135,465 1140,535
+           C1145,600 1080,665 985,680
+           C900,695 790,670 720,625
+           C660,585 635,520 655,480
+           C660,470 660,462 665,455 z"/>
+
+      <!-- midden accent streep -->
+      <path class="sketch-accent" d="M590,352 q10,-10 20,0 q10,10 20,0 q10,-10 20,0" />
+
+      <!-- TITEL midden -->
+      <text x="600" y="345" text-anchor="middle" class="center-title">ViltKracht</text>
+
+      <!-- Tekst: bovenlinks -->
+      <g class="hand">
+        <text x="150" y="155">Welke producten mag ik voor</text>
+        <text x="150" y="185">jou maken?</text>
+        <text x="150" y="225" class="small">→ bezield, afgestemd, vol liefde,</text>
+        <text x="150" y="255" class="small">met aandacht, met jouw intentie</text>
+      </g>
+
+      <!-- Tekst: bovenrechts -->
+      <g class="hand">
+        <text x="820" y="120">VRIJE RUIMTE</text>
+        <text x="820" y="150" class="small">om te</text>
+        <text x="820" y="180">spelen</text>
+        <text x="820" y="210" class="small">…</text>
+        <text x="820" y="240">onderzoeken</text>
+        <text x="820" y="270" class="small">… …</text>
+      </g>
+
+      <!-- Tekst: onderlinks -->
+      <!-- Tekst: onderlinks (iets kleiner) -->
+      <g class="hand" font-size="20px">
+        <text x="120" y="495">al viltende, voelende,</text>
+        <text x="120" y="525">mijmerende, onderzoekende,</text>
+        <text x="120" y="555">uiting geven aan dat wat</text>
+        <text x="120" y="585">gezien en gevoeld wil worden</text>
+        <text x="120" y="620"><tspan font-weight="700">proces</tspan> is belangrijker dan eindresultaat</text>
+      </g>
+
+
+      <!-- Tekst: onderrechts -->
+      <g class="hand">
+        <text x="720" y="505">The Womb Journey</text>
+        <text x="720" y="535" class="small">• baarmoeders vilten</text>
+        <text x="720" y="565" class="small">• de grote baarmoeder</text>
+        <text x="720" y="595" class="small">• onderzoeken en schrijven</text>
+        <text x="720" y="625" class="small">• mijn eigen proces hierin</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+
+    <!-- CTA -->
+    <section>
+      <div class="note">
+        <p><strong>Samen iets maken?</strong> Of eerst even voelen wat past? Ik denk graag met je mee.</p>
+        <a class="cta" href="index.html#contact" aria-label="Ga naar contactformulier">Neem contact op</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Merel Suidgeest – Viltkracht. Ontwerp &amp; ontwikkeling in samenwerking met Patrick Falk.
+  </footer>
+</body>
+</html>
